@@ -7,7 +7,7 @@ import PageHeader from '@/components/headers/page-header'
 import DemoContainer from '@/components/optimistic/demo-container'
 import { fetchData } from '@/dal/dal'
 
-export default async function Home() {
+export default function Home() {
 	const dataPromise = fetchData()
 
 	return (
