@@ -2,6 +2,7 @@
 
 import type { UseMutateFunction } from '@tanstack/react-query'
 import { startTransition, useState } from 'react'
+import { MAX_DATA_LENGTH } from '@/lib/schemas'
 import {
 	useAddDataMutation,
 	useFailAddDataMutation,
@@ -145,6 +146,7 @@ export default function OptimisticDataDisplay({
 					<div className="flex gap-2">
 						<input
 							className="flex-1 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-white transition-all placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
+							maxLength={MAX_DATA_LENGTH}
 							onChange={(e) => setInputValue(e.target.value)}
 							placeholder="Add something..."
 							type="text"
