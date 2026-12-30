@@ -2,16 +2,18 @@
 
 import { neon } from '@neondatabase/serverless'
 import { updateTag } from 'next/cache'
+import { dataIdSchema, dataValueSchema } from '@/lib/schemas'
 import type { Data } from '@/types/data-types'
 
 export async function addData(value: string): Promise<Data> {
+	const parsedValue = dataValueSchema.parse(value)
 	await new Promise((resolve) => setTimeout(resolve, 2000))
 	const sql = neon(String(process.env.DATABASE_URL))
 
 	try {
 		const [row] = (await sql`
       INSERT INTO data (data)
-      VALUES (${value})
+      VALUES (${parsedValue})
       RETURNING id, data;
     `) as Data[]
 		updateTag('data')
@@ -29,6 +31,7 @@ export async function failAddData(value: string): Promise<Data> {
 
 // Delete data by ID
 export async function deleteData(id: number): Promise<Data | null> {
+	const parsedId = dataIdSchema.parse(id)
 	await new Promise((resolve) => setTimeout(resolve, 2000))
 
 	const sql = neon(String(process.env.DATABASE_URL))
@@ -36,7 +39,7 @@ export async function deleteData(id: number): Promise<Data | null> {
 	try {
 		const [row] = (await sql`
       DELETE FROM data
-      WHERE id = ${id}
+      WHERE id = ${parsedId}
       RETURNING id, data;
     `) as Data[]
 
