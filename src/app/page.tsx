@@ -90,12 +90,12 @@ export default function Home() {
 					<div className="flex items-center gap-6">
 						<Link
 							className="flex items-center gap-2 transition-colors hover:text-white"
-							href="https://github.com/pmacon15"
+							href="https://github.com/Pmacdon15"
 							rel="noopener noreferrer"
 							target="_blank"
 						>
 							<GitHubIcon />
-							pmacon15
+							Pmacdon15
 						</Link>
 						<Link
 							className="flex items-center gap-2 transition-colors hover:text-white"
